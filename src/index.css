@@ -1,0 +1,337 @@
+/* ===================================================
+   OMNIA STUDIO CODE — Global Design System
+   =================================================== */
+
+/* --- Google Fonts are loaded via index.html --- */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Brand Colors — Dark Mode (default) */
+  --brand-canvas: #07050F;
+  --brand-surface: #0E0A1A;
+  --brand-card: #140E28;
+  --brand-card-hover: #1A1235;
+  --brand-border: #2A1C4E;
+  --brand-border-light: #3D2870;
+  --brand-accent: #8B5CF6;
+  --brand-accent-bright: #A855F7;
+  --brand-accent-deep: #6D28D9;
+  --brand-glow: #7928CA;
+
+  /* Text Colors — Dark */
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-white: #FFFFFF;
+
+  /* IDE Colors — Dark */
+  --ide-bg: #0B0817;
+  --ide-titlebar: #090614;
+  --ide-sidebar: #0A0716;
+  --ide-activity: #080512;
+  --ide-terminal: #070510;
+  --ide-ai-panel: #0A0717;
+  --ide-line-num: #334155;
+  --ide-tab-active-bg: #0B0817;
+  --ide-tab-bar: #090614;
+  --ide-border: rgba(109, 40, 217, 0.25);
+  --ide-search-bg: #130E26;
+
+  /* Surface overlays */
+  --glass-nav-bg: rgba(7, 5, 15, 0.82);
+  --glass-card-from: rgba(20, 14, 40, 0.7);
+  --glass-card-to: rgba(14, 10, 26, 0.85);
+
+  /* Accent Colors */
+  --emerald: #34D399;
+  --violet: #A5B4FC;
+  --cyan: #67E8F9;
+  --amber: #FBBF24;
+  --rose: #F87171;
+
+  /* Syntax Highlight */
+  --syn-keyword: #C084FC;
+  --syn-func: #60A5FA;
+  --syn-string: #34D399;
+  --syn-type: #F472B6;
+  --syn-comment: #64748B;
+  --syn-prop: #A5B4FC;
+  --syn-param: #FBBF24;
+
+  /* Spacing */
+  --max-width: 1280px;
+  --section-px: 2rem;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-med: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Borders */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+/* ==========================================
+   LIGHT MODE OVERRIDES
+   Applied when <html data-theme="light">
+   ========================================== */
+[data-theme="light"] {
+  /* Brand Colors — Light */
+  --brand-canvas: #F5F3FF;
+  --brand-surface: #EDE9FE;
+  --brand-card: #DDD6FE;
+  --brand-card-hover: #C4B5FD;
+  --brand-border: #C4B5FD;
+  --brand-border-light: #A78BFA;
+  --brand-accent: #7C3AED;
+  --brand-accent-bright: #8B5CF6;
+  --brand-accent-deep: #6D28D9;
+  --brand-glow: #8B5CF6;
+
+  /* Text Colors — Light */
+  --text-primary: #1E1B4B;
+  --text-secondary: #4C1D95;
+  --text-muted: #6D28D9;
+  --text-white: #1E1B4B;
+
+  /* IDE Colors — Light (realistic editor look) */
+  --ide-bg: #F9F7FF;
+  --ide-titlebar: #EDEBFF;
+  --ide-sidebar: #F0EEFF;
+  --ide-activity: #E9E6FF;
+  --ide-terminal: #F0EEFF;
+  --ide-ai-panel: #F0EEFF;
+  --ide-line-num: #A78BFA;
+  --ide-tab-active-bg: #F9F7FF;
+  --ide-tab-bar: #EDEBFF;
+  --ide-border: rgba(109, 40, 217, 0.2);
+  --ide-search-bg: #E9E6FF;
+
+  /* Surface overlays */
+  --glass-nav-bg: rgba(245, 243, 255, 0.88);
+  --glass-card-from: rgba(237, 233, 254, 0.85);
+  --glass-card-to: rgba(221, 214, 254, 0.9);
+
+  /* Accent Colors (same — keep brand vibrance) */
+  --emerald: #059669;
+  --violet: #7C3AED;
+  --cyan: #0891B2;
+  --amber: #D97706;
+  --rose: #DC2626;
+
+  /* Syntax Highlight — adjusted for light bg readability */
+  --syn-keyword: #7C3AED;
+  --syn-func: #1D4ED8;
+  --syn-string: #059669;
+  --syn-type: #BE185D;
+  --syn-comment: #9CA3AF;
+  --syn-prop: #4338CA;
+  --syn-param: #B45309;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--brand-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth theme transitions on all elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+::selection {
+  background-color: rgba(139, 92, 246, 0.4);
+  color: var(--text-white);
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--brand-canvas); }
+::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-border-light); }
+
+/* --- Keyframe Animations --- */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(139, 92, 246, 0.3); }
+  50% { border-color: rgba(139, 92, 246, 0.7); }
+}
+
+/* --- Animation Utility Classes --- */
+.anim-glow-pulse { animation: glowPulse 6s ease-in-out infinite; }
+.anim-float { animation: floatSlow 7s ease-in-out infinite; }
+.anim-pulse { animation: pulse 2s ease-in-out infinite; }
+.anim-fade-in-up { animation: fadeInUp 0.7s ease forwards; }
+.anim-fade-in-down { animation: fadeInDown 0.5s ease forwards; }
+
+/* --- Background Mesh --- */
+.bg-mesh {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+    radial-gradient(circle at 85% 30%, rgba(121, 40, 202, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 15% 60%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+}
+
+/* --- Glassmorphism Surfaces --- */
+.glass-nav {
+  background: var(--glass-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.glass-card {
+  background: linear-gradient(145deg, var(--glass-card-from) 0%, var(--glass-card-to) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- Syntax Highlight Classes --- */
+.syn-keyword { color: var(--syn-keyword); font-weight: 600; }
+.syn-func { color: var(--syn-func); }
+.syn-string { color: var(--syn-string); }
+.syn-type { color: var(--syn-type); }
+.syn-comment { color: var(--syn-comment); font-style: italic; }
+.syn-prop { color: var(--syn-prop); }
+.syn-param { color: var(--syn-param); }
+
+/* --- Section Container --- */
+.section-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-px);
+}
+
+/* --- Section Header --- */
+.section-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #A78BFA;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 0.75rem;
+}
+.section-subtitle {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-xl);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-white);
+  background: linear-gradient(135deg, #7C3AED, #6D28D9 40%, #4F46E5);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  box-shadow: 0 8px 32px rgba(109, 40, 217, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.55);
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-xl);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #CBD5E1;
+  background: var(--brand-surface);
+  border: 1px solid rgba(109, 40, 217, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.btn-secondary:hover {
+  color: var(--text-white);
+  background: var(--brand-card);
+  border-color: rgba(139, 92, 246, 0.55);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  :root { --section-px: 1.25rem; }
+}

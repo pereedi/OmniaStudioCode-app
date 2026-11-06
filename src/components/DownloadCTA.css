@@ -1,0 +1,161 @@
+.download-cta {
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.download-cta__halo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(800px, 90vw);
+  height: 350px;
+  background: rgba(139, 92, 246, 0.2);
+  filter: blur(160px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.download-cta__inner { position: relative; z-index: 1; }
+.download-cta__card {
+  border-radius: 2rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 40px 100px rgba(88, 28, 235, 0.25);
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.download-cta__logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 1rem;
+  object-fit: cover;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+  display: block;
+}
+.download-cta__title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.download-cta__subtitle {
+  color: #94A3B8;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.download-cta__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-bottom: 2rem;
+}
+.download-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.download-cta__btn--primary {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9, #4338CA);
+  color: #fff;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  box-shadow: 0 8px 32px rgba(109, 40, 217, 0.4);
+}
+.download-cta__btn--primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 44px rgba(139, 92, 246, 0.55);
+}
+.download-cta__btn--secondary {
+  background: var(--brand-surface);
+  color: #94A3B8;
+  border: 1px solid rgba(109, 40, 217, 0.4);
+}
+.download-cta__btn--secondary:hover {
+  background: var(--brand-card);
+  color: #fff;
+}
+.download-cta__btn-icon { display: flex; align-items: center; }
+.download-cta__btn-badge {
+  font-size: 0.7rem;
+  background: rgba(88, 28, 235, 0.5);
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.3rem;
+  color: #C4B5FD;
+  font-weight: 500;
+}
+
+/* CLI */
+.download-cta__cli { max-width: 520px; margin: 0 auto; }
+.download-cta__cli-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #090614;
+  border: 1px solid rgba(109, 40, 217, 0.4);
+  margin-bottom: 0.5rem;
+}
+.download-cta__cli-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #A78BFA;
+  font-weight: 500;
+  user-select: all;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.download-cta__cli-copy {
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.35rem;
+  background: rgba(88, 28, 235, 0.3);
+  border: 1px solid rgba(109, 40, 217, 0.4);
+  color: #A78BFA;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+.download-cta__cli-copy:hover { background: rgba(88, 28, 235, 0.55); color: #fff; }
+.download-cta__cli-note {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: #475569;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .download-cta__buttons { flex-direction: column; width: 100%; }
+  .download-cta__btn { width: 100%; justify-content: center; }
+  .download-cta { padding: 4rem 0; }
+}
+
+/* ===== DOWNLOAD CTA LIGHT MODE ===== */
+[data-theme="light"] .download-cta__halo { background: rgba(124, 58, 237, 0.12); }
+[data-theme="light"] .download-cta__card { border-color: rgba(124, 58, 237, 0.35); box-shadow: 0 40px 100px rgba(109, 40, 217, 0.12); }
+[data-theme="light"] .download-cta__title { color: #1E1B4B; }
+[data-theme="light"] .download-cta__subtitle { color: #4C1D95; }
+[data-theme="light"] .download-cta__btn--secondary { background: rgba(237, 233, 254, 0.9); color: #4C1D95; border-color: rgba(109, 40, 217, 0.3); }
+[data-theme="light"] .download-cta__btn--secondary:hover { background: rgba(221, 214, 254, 0.95); color: #1E1B4B; }
+[data-theme="light"] .download-cta__cli-box { background: #EDEBFF; border-color: rgba(109, 40, 217, 0.3); }
+[data-theme="light"] .download-cta__cli-cmd { color: #7C3AED; }
+[data-theme="light"] .download-cta__cli-copy { background: rgba(124, 58, 237, 0.15); border-color: rgba(124, 58, 237, 0.3); color: #6D28D9; }
+[data-theme="light"] .download-cta__cli-copy:hover { background: rgba(124, 58, 237, 0.3); color: #1E1B4B; }
+[data-theme="light"] .download-cta__cli-note { color: #6D28D9; }

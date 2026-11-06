@@ -1,0 +1,91 @@
+.extensions {
+  padding: 6rem 0;
+  border-top: 1px solid rgba(109, 40, 217, 0.2);
+  background: rgba(14, 10, 26, 0.3);
+}
+.extensions__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+.extensions__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.ext-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(109, 40, 217, 0.25);
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: default;
+}
+.ext-card:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  transform: translateY(-2px);
+}
+.ext-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.65rem;
+  background: rgba(88, 28, 235, 0.2);
+  border: 1px solid rgba(109, 40, 217, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.ext-card__body { flex: 1; min-width: 0; }
+.ext-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+.ext-card__name { font-size: 0.875rem; font-weight: 700; color: #fff; }
+.ext-card__rating { font-size: 0.75rem; font-weight: 600; color: #FBBF24; }
+.ext-card__desc { font-size: 0.78rem; color: #64748B; line-height: 1.5; margin-bottom: 0.6rem; }
+.ext-card__footer { display: flex; align-items: center; justify-content: space-between; }
+.ext-card__installs { font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; }
+.ext-card__btn {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+}
+.ext-card__btn--get {
+  background: rgba(88, 28, 235, 0.35);
+  border: 1px solid rgba(109, 40, 217, 0.5);
+  color: #A78BFA;
+}
+.ext-card__btn--get:hover { background: rgba(88, 28, 235, 0.55); color: #fff; }
+.ext-card__btn--installed {
+  background: none;
+  border: 1px solid rgba(109, 40, 217, 0.35);
+  color: #A78BFA;
+}
+.ext-card__btn--installed:hover { background: rgba(88, 28, 235, 0.25); color: #fff; }
+
+@media (max-width: 768px) {
+  .extensions__grid { grid-template-columns: 1fr; }
+}
+
+/* ===== EXTENSIONS LIGHT MODE ===== */
+[data-theme="light"] .extensions { background: rgba(237, 233, 254, 0.3); border-top-color: rgba(109, 40, 217, 0.15); }
+[data-theme="light"] .ext-card { border-color: rgba(109, 40, 217, 0.18); }
+[data-theme="light"] .ext-card:hover { border-color: rgba(124, 58, 237, 0.5); }
+[data-theme="light"] .ext-card__icon { background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); }
+[data-theme="light"] .ext-card__name { color: #1E1B4B; }
+[data-theme="light"] .ext-card__desc { color: #6D28D9; }
+[data-theme="light"] .ext-card__installs { color: #6D28D9; }
+[data-theme="light"] .ext-card__btn--get { background: rgba(124, 58, 237, 0.12); border-color: rgba(124, 58, 237, 0.3); color: #6D28D9; }
+[data-theme="light"] .ext-card__btn--get:hover { background: rgba(124, 58, 237, 0.25); color: #1E1B4B; }
+[data-theme="light"] .ext-card__btn--installed { border-color: rgba(124, 58, 237, 0.3); color: #7C3AED; }

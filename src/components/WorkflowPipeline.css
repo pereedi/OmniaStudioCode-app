@@ -1,0 +1,78 @@
+.workflow {
+  padding: 6rem 0;
+  border-top: 1px solid rgba(109, 40, 217, 0.2);
+}
+.workflow__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+.workflow__pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 1rem 0.5rem;
+}
+.workflow-step {
+  flex: 1;
+  min-width: 140px;
+  padding: 1.5rem 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(109, 40, 217, 0.25);
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+  cursor: default;
+}
+.workflow-step:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  transform: translateY(-4px);
+}
+.workflow-step__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(109, 40, 217, 0.3);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  color: #A78BFA;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-family: var(--font-mono);
+  transition: transform 0.25s;
+}
+.workflow-step:hover .workflow-step__num { transform: scale(1.15); }
+.workflow-step__icon { font-size: 1.75rem; margin-bottom: 0.6rem; }
+.workflow-step__label { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+.workflow-step__desc { font-size: 0.73rem; color: #64748B; line-height: 1.5; }
+.workflow__arrow {
+  color: rgba(109, 40, 217, 0.5);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .workflow__pipeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .workflow__arrow { display: none; }
+}
+@media (max-width: 480px) {
+  .workflow__pipeline { grid-template-columns: 1fr; }
+}
+
+/* ===== WORKFLOW LIGHT MODE ===== */
+[data-theme="light"] .workflow { border-top-color: rgba(109, 40, 217, 0.15); }
+[data-theme="light"] .workflow-step { border-color: rgba(109, 40, 217, 0.18); }
+[data-theme="light"] .workflow-step:hover { border-color: rgba(124, 58, 237, 0.5); }
+[data-theme="light"] .workflow-step__num { background: rgba(124, 58, 237, 0.12); border-color: rgba(124, 58, 237, 0.4); color: #7C3AED; }
+[data-theme="light"] .workflow-step__label { color: #1E1B4B; }
+[data-theme="light"] .workflow-step__desc { color: #6D28D9; }
+[data-theme="light"] .workflow__arrow { color: rgba(109, 40, 217, 0.4); }
